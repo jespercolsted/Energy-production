@@ -1,21 +1,31 @@
-# simulated-city-template
-
-This is a template repository.
-
-Get started by reading [docs/setup.md](docs/setup.md).
-See [docs/overview.md](docs/overview.md) for an overview of the base module content.
-
-## Template for a project
-
 ### Step 1: Define Your Simulation (Before Any Code)
+Our project will simulate how power is produced through a Windturbine, connected to one House and a battery. When the House is fully powered the extra energy left produced from the Windturbine, will be stored in an external Battery. 
+When there is no wind, no new energy will be produced from the Windturbine, and the House will receive the stored power from the external Battery.
 
-Use this template to describe your project. Think about these four components and the messages they send between each other:
+These are some of the variables used:
+Windturbine_Produced = amount of energy the Windturbine produces. This is a variable. House_Usage = amount of energy the House uses. This is a variable.
+Battery_Max = the maximum amount of energy the Battery can store. This is a constant.
+Battery_Storage = how much energy is stored in the Battery. This is a variable. 
 
-### My Smart City Project: [Project Name]
+
+If Windturbine_Produced = House_Usage then no changes in Battery (Battery_Storage).
+If Windturbine_Produced > House_Usage then excess energy fill Battery until Battery_Max
+If Windturbine_Produced < House_Usage then Houses draw energy from Battery_Storage
+
+
+### My Smart City Project: [Workshop project]
 
 #### 1. The Trigger (Who/What is moving?)
-Describe the **Agents** (Humans, Animals, Vehicles) and the **Surroundings** (Weather, Time).
-*Example: A citizen drops a pizza box into the smart-bin.*
+The Windturbine produces energy when it is Windy. Data from DMI tells the simulation how much wind there is and is updated constantly.
+The Windturbine has an efficiency at 40%, meaning only 40% of all the powered energy is used. 
+Goal: To collect data from DMI and calculate how much energy is produced from the wind
+ 
+Wind_Power is calculated from Wind_Power =0.5×ρ×v^3×A, where ρ = 1.225 kg/m^3, A = 31.400 m^2 and v is the variable defined as v = df["Middelvind"].mean(). This can also be written as Wind_Power​=19,232.5 kg/m ​⋅ v^3, seeing as v is the only variable
+Windturbine_Produced is calculated from Windturbine_Produced=C×Wind_Power, where C = 40%.
+Example where v=5m/s:
+Wind_Power =0.5×ρ×(v^3)×A = 0.5* 1.225 kg/m³*(5.5m/s)^3 * 31.400 m^2 = Pwind​=3.19×10^6W=3.19MW
+Windturbine_Produced=C×Wind_Power = 0,4 * 3.19×10^6W = 1,276,000W = 1.276 MW
+
 
 #### 2. The Observer (What does the city see?)
 What **Sensor** picks up the information? 
