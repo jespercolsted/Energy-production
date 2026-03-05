@@ -28,16 +28,13 @@ Windturbine_Produced=C×Wind_Power = 0,4 * 3.19×10^6W = 1,276,000W = 1.276 MW
 
 
 #### 2. The Observer (What does the city see?)
-What **Sensor** picks up the information? 
-*Example: An infrared sensor inside the bin detects the height of the trash.*
+The city sees how much energy the one windturbine produces and how much the one house use. 
 
 #### 3. The Control Center (The Logic)
-How does the city "think" about this information?
-*Example: If the trash height is more than 80%, send a signal to the garbage department.*
+If there are more than two days in row where there isnt enough energy produced from the turbine and not enough stored in the battery for the house to use. 
 
 #### 4. The Response (What happens next?)
-What is the **Controller** that changes the city?
-*Example: A digital map in the garbage truck updates to show a "High Priority" pickup.*
+There will be implemented either a bigger battery or one more windturbine
 
 ---
 
